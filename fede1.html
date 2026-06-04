@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tacos Fede | Sabor con brillo diamante</title>
+    <!-- Fuentes premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0a0f, #030305);
+            color: #f0ede8;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+        /* Fondo de diamantes sutiles */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="%23f3d68a" stroke-width="0.8"/><polygon points="50,20 75,35 75,65 50,80 25,65 25,35" fill="none" stroke="%23e6b86e" stroke-width="0.6"/></svg>');
+            background-repeat: repeat;
+            background-size: 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header brillante */
+        .hero {
+            background: rgba(20, 18, 24, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(230, 184, 110, 0.5);
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(230,184,110,0.2);
+        }
+        .title h1 {
+            font-family: 'Playfair Display', cursive;
+            font-size: 3.4rem;
+            font-weight: 900;
+            font-style: italic;
+            background: linear-gradient(135deg, #f9e0a8, #e6b86e, #ffd966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .title p {
+            color: #d4b87a;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .frase-cursiva {
+            font-family: 'Playfair Display', cursive;
+            font-size: 1.2rem;
+            font-style: italic;
+            background: rgba(42, 37, 31, 0.8);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            color: #ffdfa5;
+            border-left: 3px solid #f3c26b;
+            backdrop-filter: blur(4px);
+        }
+        .ref-num {
+            background: rgba(42, 37, 31, 0.8);
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffdfa5;
+            border: 1px solid #e6b86e;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem;
+            border-left: 6px solid #ffd966;
+            padding-left: 1.2rem;
+            background: linear-gradient(90deg, #ffd96630, transparent);
+            border-radius: 0 20px 20px 0;
+            color: #fff2df;
+        }
+
+        /* Tarjetas con efecto diamante */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 1.8rem 0;
+        }
+        .product-card {
+            background: rgba(30, 28, 33, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            text-align: center;
+            padding-bottom: 1.2rem;
+            border: 1px solid rgba(230, 184, 110, 0.5);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,220,100,0.05);
+        }
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: #ffd966;
+            box-shadow: 0 30px 40px -12px #000000cc, 0 0 25px rgba(255,217,102,0.4);
+        }
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #1e1b1a;
+            display: block;
+            border-bottom: 2px solid #ffd966;
+        }
+        .product-card h3 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin: 0.8rem 0 0.2rem;
+            background: linear-gradient(135deg, #ffe6b3, #ffcd7e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #f3c26b;
+            margin: 0.2rem 0;
+            text-shadow: 0 0 5px #ffb34730;
+        }
+        .qty-selector {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.8rem 0;
+        }
+        .qty-selector button {
+            background: #2f2a24;
+            border: 1px solid #f3c26b;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #ffdfa5;
+            transition: 0.1s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .qty-selector button:active {
+            background: #f3c26b;
+            color: #1a1714;
+            transform: scale(0.92);
+        }
+        .add-to-cart {
+            background: linear-gradient(145deg, #f3c26b, #e6a832);
+            border: none;
+            color: #1a1510;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #8b5a2a;
+        }
+        .add-to-cart:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #8b5a2a;
+        }
+
+        /* Carrito diamante */
+        .cart-container {
+            background: rgba(26, 23, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid #ffd966aa;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .cart-header {
+            font-size: 1.9rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            color: #ffdfa5;
+            text-shadow: 0 2px 2px black;
+        }
+        .cart-items-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ffd96655;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .item-name {
+            font-weight: 600;
+            flex: 2;
+            color: #fff0df;
+        }
+        .item-controls button {
+            background: #3a3229;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #ffdfa5;
+        }
+        .item-price {
+            min-width: 85px;
+            text-align: right;
+            font-weight: 800;
+            color: #f3c26b;
+        }
+        .cart-total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: 2px solid #ffd966;
+            padding-top: 1.2rem;
+            margin-top: 0.8rem;
+        }
+        .total-items {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f9e0a8;
+            background: #2a241eb3;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .cart-total {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffdfa5;
+            text-shadow: 0 0 5px #f3c26b;
+        }
+
+        /* Opciones pedido */
+        .order-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .card-option {
+            flex: 1;
+            background: rgba(26, 23, 20, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #ffd96680;
+        }
+        .option-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffdfa5;
+        }
+        .address-input, .pickup-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            background: #2e2822;
+            color: white;
+            font-size: 0.9rem;
+            margin: 8px 0;
+            border: 1px solid #ffd966;
+        }
+        .gps-button {
+            background: #2c6e2f;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50px;
+            font-weight: 700;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .gps-button:hover {
+            background: #1f8b23;
+            box-shadow: 0 0 8px #7cfc00;
+        }
+        .pickup-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .info-note {
+            font-size: 0.8rem;
+            background: #00000055;
+            margin-top: 15px;
+            padding: 8px;
+            border-radius: 30px;
+            text-align: center;
+            color: #ffd38b;
+        }
+        .map-wrapper {
+            margin: 2rem 0;
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 2px solid #ffd966;
+            box-shadow: 0 0 20px rgba(255,217,102,0.3);
+        }
+        iframe {
+            width: 100%;
+            height: 380px;
+            border: 0;
+        }
+        .confirm-btn {
+            background: linear-gradient(135deg, #f3c26b, #e6a832);
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 60px;
+            color: #1a1510;
+            margin-top: 1.8rem;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 8px 0 #7e4a1a;
+        }
+        .confirm-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #7e4a1a;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #ffd28f;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            .hero { flex-direction: column; text-align: center; gap: 1rem; }
+            .title h1 { font-size: 2.3rem; }
+            .cart-total-section { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="title"><h1><i class="fas fa-gem"></i> Tacos Fede</h1><p>Sabor que atora · Talpa de Allende</p></div>
+        <div class="frase-cursiva"><i class="fas fa-pepper-hot"></i> "Para chuparte los dedos"</div>
+        <div class="ref-num"><i class="fas fa-phone-alt"></i> +52 322 100 9032</div>
+    </div>
+
+    <!-- TACOS -->
+    <div class="section-title"><i class="fas fa-utensils"></i> Tacos</div>
+    <div class="product-grid">
+        <div class="product-card" data-name="Taco de Asada" data-price="23">
+            <img class="product-img" src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&h=400&fit=crop" alt="Taco de Asada">
+            <h3>Taco de Asada</h3><div class="price">$23 c/u</div>
+            <div class="qty-selector"><button class="dec">-</button><span class="qty-num">0</span><button class="inc">+</button></div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Agregar</button>
+        </div>
+        <div class="product-card" data-name="Taco de Adobada" data-price="23">
+            <img class="product-img" src="https://images.mrcook.app/recipe-image/0198f1b9-0f2f-7a8a-9d09-4eca4dba6c51?cacheKey=VGh1LCAyOCBBdWcgMjAyNSAxNzozMDozNyBHTVQ=" alt="Taco de Adobada">
+            <h3>Taco de Adobada</h3><div class="price">$23 c/u</div>
+            <div class="qty-selector"><button class="dec">-</button><span class="qty-num">0</span><button class="inc">+</button></div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Agregar</button>
+        </div>
+    </div>
+
+    <!-- REFRESCOS -->
+    <div class="section-title"><i class="fas fa-wine-bottle"></i> Refrescos</div>
+    <div class="product-grid">
+        <div class="product-card" data-name="Coca-Cola" data-price="25">
+            <img class="product-img" src="https://www.shutterstock.com/image-photo/tbilisi-georgia-november-10-2024-600nw-2543307561.jpg" alt="Coca-Cola">
+            <h3>Coca-Cola</h3><div class="price">$25 c/u</div>
+            <div class="qty-selector"><button class="dec">-</button><span class="qty-num">0</span><button class="inc">+</button></div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Agregar</button>
+        </div>
+        <div class="product-card" data-name="Manzanita" data-price="25">
+            <img class="product-img" src="https://http2.mlstatic.com/D_NQ_NP_613052-MLM82482124362_022025-O.webp" alt="Manzanita">
+            <h3>Manzanita</h3><div class="price">$25 c/u</div>
+            <div class="qty-selector"><button class="dec">-</button><span class="qty-num">0</span><button class="inc">+</button></div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Agregar</button>
+        </div>
+        <div class="product-card" data-name="Sprite" data-price="25">
+            <img class="product-img" src="https://cdnx.jumpseller.com/bepensa-bebidas/image/61372200/KOMX_MX_SPRITE_ORIGINAL_500ML_OP1_VR_SECO_FRONT_0723-.jpg?1758129576" alt="Sprite">
+            <h3>Sprite</h3><div class="price">$25 c/u</div>
+            <div class="qty-selector"><button class="dec">-</button><span class="qty-num">0</span><button class="inc">+</button></div>
+            <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Agregar</button>
+        </div>
+    </div>
+
+    <!-- CARRITO + TOTAL DE PRODUCTOS VENDIDOS -->
+    <div class="cart-container">
+        <div class="cart-header"><i class="fas fa-shopping-basket"></i> Tu orden</div>
+        <ul id="cartList" class="cart-items-list"><li class="empty-cart-msg">🛒 Aún no hay nada. Agrega unos tacos</li></ul>
+        <div class="cart-total-section">
+            <div class="total-items" id="totalItemsSold">📦 Total productos vendidos: 0 unidades</div>
+            <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        </div>
+    </div>
+
+    <!-- OPCIONES PEDIDO -->
+    <div class="order-options">
+        <div class="card-option">
+            <div class="option-title"><i class="fas fa-motorcycle"></i> Envío a domicilio</div>
+            <input type="text" id="deliveryAddress" class="address-input" placeholder="Calle, número, colonia, Talpa de Allende">
+            <button id="gpsButton" class="gps-button"><i class="fas fa-map-marker-alt"></i> Usar mi ubicación (GPS)</button>
+            <small style="display:block; margin-top:6px; color:#ffdc97;">Activa ubicación para llenar dirección</small>
+        </div>
+        <div class="card-option">
+            <div class="option-title"><i class="fas fa-store"></i> Recoger en local</div>
+            <div class="pickup-group"><label>🕒 Pasaré en:</label><input type="number" id="pickupMinutes" value="15" min="1" step="1"><span>minutos</span></div>
+            <div class="info-note"><i class="fas fa-gem"></i> Tacos de Asada y Adobada + refrescos. Indica en cuántos minutos pasas.</div>
+        </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="map-wrapper">
+        <iframe src="https://maps.google.com/?q=Talpa+de+Allende+Iglesia+contra+esquina+Olas+Altas&output=embed" allowfullscreen="" loading="lazy"></iframe>
+        <div style="background: #1e1b18cc; text-align: center; padding: 10px; color: #ffdfa5;">📍 Atrás de la iglesia, contra esquina de las Olas Altas, Talpa de Allende, Jalisco</div>
+    </div>
+
+    <button id="confirmOrderBtn" class="confirm-btn"><i class="fas fa-clipboard-list"></i> CONFIRMAR PEDIDO</button>
+    <footer>🌮 Tacos Fede · Llama al +52 322 100 9032 · Hechos con pasión y brillo diamante ✨</footer>
+</div>
+
+<script>
+    // ========== CARRITO CON TOTAL DE PRODUCTOS VENDIDOS EN TIEMPO REAL ==========
+    let cart = {};
+
+    function updateCartDisplay() {
+        const cartList = document.getElementById('cartList');
+        const totalSpan = document.getElementById('cartTotal');
+        const totalItemsSpan = document.getElementById('totalItemsSold');
+        let totalPrice = 0, totalUnits = 0;
+        cartList.innerHTML = '';
+        let hasItems = false;
+
+        for (const [name, item] of Object.entries(cart)) {
+            if (item.quantity > 0) {
+                hasItems = true;
+                const subtotal = item.price * item.quantity;
+                totalPrice += subtotal;
+                totalUnits += item.quantity;
+                const li = document.createElement('li');
+                li.className = 'cart-item-row';
+                li.innerHTML = `
+                    <span class="item-name">${escapeHtml(name)}</span>
+                    <div class="item-controls">
+                        <button class="cart-dec" data-name="${escapeAttr(name)}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="cart-inc" data-name="${escapeAttr(name)}">+</button>
+                    </div>
+                    <div class="item-price">$${subtotal.toFixed(2)}</div>
+                `;
+                cartList.appendChild(li);
+            }
+        }
+        if (!hasItems) cartList.innerHTML = '<li class="empty-cart-msg">🛒 Carrito vacío · Agrega productos</li>';
+        totalSpan.innerText = `Total: $${totalPrice.toFixed(2)}`;
+        totalItemsSpan.innerHTML = `📦 Total productos vendidos: ${totalUnits} ${totalUnits === 1 ? 'unidad' : 'unidades'}`;
+
+        document.querySelectorAll('.cart-dec').forEach(btn => {
+            btn.removeEventListener('click', handleCartDec);
+            btn.addEventListener('click', handleCartDec);
+        });
+        document.querySelectorAll('.cart-inc').forEach(btn => {
+            btn.removeEventListener('click', handleCartInc);
+            btn.addEventListener('click', handleCartInc);
+        });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+    }
+    function escapeAttr(str) {
+        return str.replace(/["']/g, '');
+    }
+
+    function handleCartDec(e) {
+        const name = e.currentTarget.getAttribute('data-name');
+        if (cart[name] && cart[name].quantity > 0) {
+            cart[name].quantity--;
+            updateCartDisplay();
+            syncAllProductQtys();
+        }
+    }
+    function handleCartInc(e) {
+        const name = e.currentTarget.getAttribute('data-name');
+        if (cart[name]) {
+            cart[name].quantity++;
+            updateCartDisplay();
+            syncAllProductQtys();
+        }
+    }
+
+    function addToCartFromCard(card, qtyToAdd) {
+        const name = card.getAttribute('data-name');
+        const price = parseFloat(card.getAttribute('data-price'));
+        if (isNaN(price) || qtyToAdd <= 0) return;
+        if (!cart[name]) cart[name] = { price, quantity: 0 };
+        cart[name].quantity += qtyToAdd;
+        updateCartDisplay();
+        syncAllProductQtys();
+    }
+
+    function syncAllProductQtys() {
+        document.querySelectorAll('.product-card').forEach(card => {
+            const name = card.getAttribute('data-name');
+            const qtySpan = card.querySelector('.qty-num');
+            if (name && cart[name]) qtySpan.innerText = cart[name].quantity;
+            else if (name) qtySpan.innerText = '0';
+        });
+    }
+
+    function setupProductCards() {
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            const decBtn = card.querySelector('.dec');
+            const incBtn = card.querySelector('.inc');
+            const addBtn = card.querySelector('.add-to-cart');
+            const qtySpan = card.querySelector('.qty-num');
+            let localQty = parseInt(qtySpan.innerText) || 0;
+            const updateLocal = () => { qtySpan.innerText = localQty; };
+            decBtn.addEventListener('click', () => { if (localQty > 0) { localQty--; updateLocal(); } });
+            incBtn.addEventListener('click', () => { localQty++; updateLocal(); });
+            addBtn.addEventListener('click', () => {
+                if (localQty > 0) {
+                    addToCartFromCard(card, localQty);
+                    localQty = 0;
+                    updateLocal();
+                } else {
+                    alert("🍽️ Selecciona al menos 1 unidad antes de agregar.");
+                }
+            });
+        });
+        syncAllProductQtys();
+    }
+
+    // ========== GPS ==========
+    const addressInput = document.getElementById('deliveryAddress');
+    const gpsBtn = document.getElementById('gpsButton');
+    async function getAddressFromCoords(lat, lng) {
+        try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+            const data = await res.json();
+            return data.display_name ? data.display_name.substring(0,120) : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        } catch { return `${lat.toFixed(5)}, ${lng.toFixed(5)}`; }
+    }
+    gpsBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) { alert("❌ GPS no soportado."); return; }
+        gpsBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Obteniendo...';
+        navigator.geolocation.getCurrentPosition(async (pos) => {
+            const dir = await getAddressFromCoords(pos.coords.latitude, pos.coords.longitude);
+            addressInput.value = dir;
+            gpsBtn.innerHTML = '<i class="fas fa-check-circle"></i> Dirección capturada';
+            setTimeout(() => gpsBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Usar mi ubicación (GPS)', 2500);
+        }, () => { alert("No se pudo obtener ubicación."); gpsBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Usar mi ubicación (GPS)'; });
+    });
+
+    // ========== CONFIRMAR PEDIDO ==========
+    document.getElementById('confirmOrderBtn').addEventListener('click', () => {
+        let totalUnidades = 0, totalPagar = 0;
+        const lineas = [];
+        for (const [name, item] of Object.entries(cart)) {
+            if (item.quantity > 0) {
+                totalUnidades += item.quantity;
+                const sub = item.price * item.quantity;
+                totalPagar += sub;
+                lineas.push(`${item.quantity} x ${name} → $${sub.toFixed(2)}`);
+            }
+        }
+        if (totalUnidades === 0) { alert("❌ Carrito vacío. Agrega productos."); return; }
+        const deliveryAddr = addressInput.value.trim();
+        const pickupMins = document.getElementById('pickupMinutes').value;
+        let tipo, ubic, extra;
+        if (deliveryAddr !== "") {
+            tipo = "🚚 Envío a domicilio";
+            ubic = `📍 Dirección: ${deliveryAddr}`;
+            extra = "📞 El repartidor se pondrá en contacto.";
+        } else {
+            tipo = "🏪 Recoger en local";
+            let mins = parseInt(pickupMins) || 15;
+            ubic = `🕒 Pasaré por mi pedido en ${mins} minutos.`;
+            extra = `✨ Listo en ${mins} minutos aprox.`;
+        }
+        const mensaje = `🎉 *PEDIDO TACOS FEDE* 🎉\n\n📋 PRODUCTOS:\n${lineas.join("\n")}\n\n📦 *TOTAL DE PRODUCTOS VENDIDOS: ${totalUnidades} ${totalUnidades === 1 ? 'unidad' : 'unidades'}*\n💰 TOTAL A PAGAR: $${totalPagar.toFixed(2)}\n\n${tipo}\n${ubic}\n${extra}\n\n📞 +52 322 100 9032\n✅ ¡Gracias por tu preferencia!`;
+        alert(mensaje);
+        if (confirm("🔄 ¿Reiniciar carrito para un nuevo pedido?")) {
+            cart = {};
+            updateCartDisplay();
+            syncAllProductQtys();
+            addressInput.value = "";
+            document.getElementById('pickupMinutes').value = "15";
+        }
+    });
+
+    setupProductCards();
+    updateCartDisplay();
+</script>
+</body>
+</html>
